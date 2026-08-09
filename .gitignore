@@ -22,4 +22,5 @@ Thumbs.db
 # Containers / local tooling
 **/.env
 **/.env.*
+!infrastructure/docker/keycloak/.env.example
 **/coverage/
