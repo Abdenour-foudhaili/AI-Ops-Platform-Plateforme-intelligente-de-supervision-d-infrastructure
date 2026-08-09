@@ -1,0 +1,41 @@
+flowchart TB
+  Angular[Angular SPA]
+  Gateway[API Gateway]
+  US[User Service]
+  IS[Infrastructure Service]
+  MS[Monitoring Service]
+  LS[Log Service]
+  AS[Alert Service]
+  ICS[Incident Service]
+  NS[Notification Service]
+  Keycloak[Keycloak]
+  PG[(PostgreSQL per service)]
+  REDIS[(Redis)]
+  KAFKA[(Kafka)]
+  PROM[Prometheus]
+  GRAF[Grafana]
+  LOGS[Loki or ELK]
+
+  Angular --> Keycloak
+  Angular --> Gateway
+  Gateway --> US
+  Gateway --> IS
+  Gateway --> MS
+  Gateway --> LS
+  Gateway --> AS
+  Gateway --> ICS
+  Gateway --> NS
+  US --> PG
+  IS --> PG
+  MS --> PG
+  LS --> PG
+  AS --> PG
+  ICS --> PG
+  NS --> PG
+  Gateway --> REDIS
+  AS --> KAFKA
+  ICS --> KAFKA
+  NS --> KAFKA
+  MS --> PROM
+  GRAF --> PROM
+  LS --> LOGS

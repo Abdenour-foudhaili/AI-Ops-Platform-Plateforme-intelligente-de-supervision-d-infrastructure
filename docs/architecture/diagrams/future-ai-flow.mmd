@@ -1,0 +1,11 @@
+flowchart LR
+  KAFKA[Kafka]
+  AD[ML / Anomaly Detection]
+  PD[Prediction Service]
+  SA[Spring AI]
+  RAG[RAG Layer]
+  RCA[Root Cause Analysis]
+  REC[Recommendation Engine]
+  AUTO[Auto-Remediation]
+
+  KAFKA --> AD --> PD --> SA --> RAG --> RCA --> REC --> AUTO

@@ -1,0 +1,13 @@
+flowchart TB
+  DevOps[DevOps / SRE / Admin Users]
+  Angular[Angular SPA]
+  Keycloak[Keycloak]
+  IntelliOps[IntelliOps Platform]
+  ExternalInfra[External Infrastructure Being Monitored]
+  Observability[Prometheus / Grafana / Loki or ELK]
+
+  DevOps --> Angular
+  Angular --> Keycloak
+  Angular --> IntelliOps
+  IntelliOps --> Observability
+  ExternalInfra --> Observability

@@ -1,0 +1,52 @@
+flowchart TB
+  subgraph Gateway[API Gateway Components]
+    G1[JWT Validation Filter]
+    G2[Route Router]
+    G3[Rate Limiter]
+    G4[Protocol Adapter]
+  end
+
+  subgraph Monitoring[Monitoring Service Components]
+    M1[Metric Catalog API]
+    M2[Prometheus Query Adapter]
+    M3[Dashboard Metadata Manager]
+    M4[Threshold Evaluation Facade]
+    M5[Monitoring Repository]
+  end
+
+  subgraph Incident[Incident Service Components]
+    I1[Incident API]
+    I2[Lifecycle Manager]
+    I3[Assignment Handler]
+    I4[History Writer]
+    I5[Incident Repository]
+  end
+
+  subgraph Alert[Alert Service Components]
+    A1[Alert Rule API]
+    A2[Alert Normalizer]
+    A3[Deduplication Engine]
+    A4[Event Publisher]
+    A5[Alert Repository]
+  end
+
+  subgraph Support[Shared Technical Concerns]
+    P[(PostgreSQL)]
+    K[(Kafka)]
+    R[(Redis)]
+    O[OpenTelemetry Hooks]
+  end
+
+  G1 --> G2 --> G3 --> G4
+  M1 --> M2 --> M3 --> M4 --> M5
+  I1 --> I2 --> I3 --> I4 --> I5
+  A1 --> A2 --> A3 --> A4 --> A5
+  M5 --> P
+  I5 --> P
+  A5 --> P
+  G3 --> R
+  A4 --> K
+  I4 --> K
+  M2 --> O
+  I2 --> O
+  A2 --> O

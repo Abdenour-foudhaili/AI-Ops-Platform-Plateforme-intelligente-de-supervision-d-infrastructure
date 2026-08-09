@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Java / Spring Boot
+**/target/
+*.log
+
+# Node / Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.venv/
+
+# Containers / local tooling
+**/.env
+**/.env.*
+**/coverage/
